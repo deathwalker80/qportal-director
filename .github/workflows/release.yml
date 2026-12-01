@@ -1,0 +1,84 @@
+name: Release
+
+# Pushing a tag like v0.8.1-beta builds the program and the installers on Windows
+# and publishes them as a pre-release. The text comes from .github/release-notes/<tag>.md
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Names from the tag
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)(-beta)?$') { throw "Unexpected tag: $tag" }
+          $ver = $Matches[1] + $(if ($Matches[2]) { "_Beta" } else { "" })
+          $title = "Q-Portal Director " + $Matches[1] + $(if ($Matches[2]) { " Beta" } else { "" })
+          "VER=$ver" >> $env:GITHUB_ENV
+          "TITLE=$title" >> $env:GITHUB_ENV
+
+      - name: Build the program
+        shell: pwsh
+        run: |
+          dotnet build src/QPortalDirector.csproj -c Release -nologo
+          New-Item -ItemType Directory -Force stage, out | Out-Null
+          Copy-Item src/bin/Release/net48/QPortalDirector.exe stage/QPortalDirector.exe
+          Copy-Item src/bin/Release/net48/QPortalDirector.exe stage/QPortalReceiver.exe
+          Copy-Item docs/LEGGIMI.txt, docs/FFMPEG_LICENZA.txt stage/
+
+      - name: Build the uninstaller
+        shell: pwsh
+        run: |
+          dotnet build setup/Setup.csproj -c Release -nologo -p:Carico=false
+          Copy-Item setup/bin/disinstalla/Disinstalla.exe stage/Disinstalla.exe
+
+      - name: Light installer (no ffmpeg)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path stage/* -DestinationPath setup/carico.zip -Force
+          dotnet build setup/Setup.csproj -c Release -nologo -p:Carico=true
+          Copy-Item setup/bin/setup/QPortalDirector_Setup.exe "out/QPortalDirector_Setup_${env:VER}_leggera.exe"
+
+      - name: Portable zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path stage/QPortalDirector.exe, stage/QPortalReceiver.exe, stage/LEGGIMI.txt, stage/FFMPEG_LICENZA.txt -DestinationPath "out/QPortalDirector_${env:VER}_portatile_senza_ffmpeg.zip" -Force
+
+      - name: Full installer (with ffmpeg)
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip" -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg -Force
+          $ff = Get-ChildItem ffmpeg -Recurse -Filter ffmpeg.exe | Select-Object -First 1
+          if (-not $ff) { throw "ffmpeg.exe not found in the downloaded archive" }
+          Copy-Item $ff.FullName stage/ffmpeg.exe
+          Compress-Archive -Path stage/* -DestinationPath setup/carico.zip -Force
+          dotnet build setup/Setup.csproj -c Release -nologo -p:Carico=true
+          New-Item -ItemType Directory -Force full | Out-Null
+          Copy-Item setup/bin/setup/QPortalDirector_Setup.exe "full/QPortalDirector_Setup_${env:VER}_completa.exe"
+          Compress-Archive -Path full/* -DestinationPath "out/QPortalDirector_Setup_${env:VER}_completa.zip" -CompressionLevel NoCompression -Force
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = ".github/release-notes/${{ github.ref_name }}.md"
+          if (-not (Test-Path $notes)) { Set-Content $notes "Release ${{ github.ref_name }}" }
+          Add-Content $notes "`nSHA-256`n"
+          Get-ChildItem out | ForEach-Object { Add-Content $notes ("    " + (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() + "  " + $_.Name) }
+          gh release create "${{ github.ref_name }}" (Get-ChildItem out | ForEach-Object { $_.FullName }) --title "$env:TITLE" --notes-file $notes --prerelease

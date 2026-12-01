@@ -1,0 +1,272 @@
+Q-PORTAL DIRECTOR 0.8.1 BETA
+© DeathWalkeR
+Polizia di Stato - Questura della Spezia
+
+COS'E'
+Regia per presentazioni ufficiali: schermo 1 = regia, schermo 2 (HDMI) = uscita a schermo intero.
+Video, immagini, sequenze di immagini, gallerie di foto, cartelli, pagine web, griglia dei mesi del calendario, musica di sottofondo, timeline.
+
+COSA SERVE
+- Windows 10/11 a 64 bit
+- Microsoft Edge WebView2 Runtime (gia' presente su Windows 11)
+- Nient'altro: e' un exe unico, non va installato
+
+COME SI USA
+1. Avvia QPortalDirector.exe.
+2. Al primo avvio scegli la cartella della presentazione (quella con video, immagini, musica).
+   Per il calendario 2027: la cartella CALENDARIO 2027.
+3. Con il maxischermo collegato l'uscita si apre da sola a schermo intero sul secondo schermo.
+   Senza secondo schermo: "Apri uscita" la apre in finestra; F sull'uscita = schermo intero.
+4. La scaletta si salva da sola nella cartella della presentazione (director.json).
+   Un file scelto fuori dalla cartella viene copiato dentro.
+   Nuove voci: AGGIUNGI > Video o Immagine apre lo sfoglia (anche piu' file insieme);
+   oppure trascina i file da Esplora risorse sulla scaletta o sulla timeline.
+5. STACCO (tasto S): immagine di emergenza subito in onda, scelta nella scheda Uscita
+   (se non e' scelta va in onda la base).
+   Chiudi uscita: spegne il maxischermo (secondo clic di conferma).
+6. PAGINA WEB: AGGIUNGI > Web, scrivi l'indirizzo. In onda si pilota dalla regia
+   (clic e rotella sul monitor IN ONDA, scheda Web): sul maxischermo il mouse non compare.
+   Login: "Apri per l'accesso" apre il sito in una finestra sullo schermo della regia;
+   l'accesso resta salvato nel programma e la pagina in onda entra gia' autenticata.
+7. SEQUENZA: AGGIUNGI > Sequenza, scegli piu' immagini. Durata uguale per ogni immagine
+   oppure durata totale voluta (il programma calcola quanto resta ogni immagine e avvisa
+   se e' troppo poco); ogni immagine puo' avere una durata sua. Loop facoltativo.
+8. MUSICA PER VOCE: ogni voce puo' avere un brano suo, nessuna musica o il sottofondo
+   generale (scheda Voce); nelle sequenze anche immagine per immagine.
+9. TRANSIZIONI: taglio, dissolvenza, passaggio al nero o al bianco, dissolvenza con zoom,
+   dissolvenza sfocata, scorrimento, tendina morbida (per voce, per sequenza, o generale).
+   E' la transizione con cui una voce ENTRA in onda al posto di quella prima (anche la prima
+   voce, che entra sopra la base). Sotto il monitor ANTEPRIMA il riquadro "ENTRA CON ..." dice
+   quale verra' usata (verde = impostazione generale, oro = scelta per quella voce): un clic
+   apre la scelta nella scheda Voce ("Entra in onda con"). Generale: scheda Uscita.
+   Se mandi una voce mentre il passaggio precedente e' ancora in corso, quello si chiude
+   subito e parte il nuovo (niente schermo nero bloccato).
+10. CALENDARIO: nella voce Calendario si scelgono i mesi (per il 2027: gennaio, febbraio,
+    marzo, luglio) e se usare la griglia. Scheda Calendario: clic su un mese e va in onda
+    subito, in dissolvenza.
+11. VOCE PER VOCE: non va mai avanti da solo. Finito un video resta l'ultimo fotogramma
+    finche' non premi MANDA IN ONDA. In AUTOMATICO, finito il video, parte la voce successiva.
+12. SCHERMI: la regia si adatta da sola alla finestra. Sotto 1600x900 pixel logici
+    (es. Full HD con Windows al 125% o 150%) tutta l'interfaccia si rimpicciolisce in
+    proporzione, senza tagli. Nel file HTML aperto in Chrome: Ctrl e - fa lo stesso.
+    La barra in alto si compatta da sola se manca spazio (alcuni pulsanti restano solo icona).
+    Dissolvi al nero e' l'icona mezzo cerchio in alto a destra (tasto B): passandoci sopra
+    col mouse compare cosa fa.
+13. BASE DELLA PRESENTAZIONE (scheda Uscita): nero oppure un'immagine. E' cio' che si vede
+    al posto del nero: quando non c'e' nulla in onda, con la voce Base (AGGIUNGI > Base)
+    e con Schermo base. Passaggio al nero e Dissolvi al nero restano neri.
+14. MUSICA SEMPLICE: barra della musica sotto MANDA IN ONDA. Clic sul nome per scegliere il
+    brano di sottofondo; parte da solo, in dissolvenza, con la prima voce in onda. Volume - / +
+    e pulsante Musica attiva/spenta (tasto M): spenta a mano resta spenta finche' non la
+    riaccendi. Nella scaletta il chip BRANO / SILENZIO segna le voci con musica propria:
+    un clic apre la scelta nella scheda Voce.
+15. GALLERIA DI FOTO (al posto del Calendario): AGGIUNGI > Galleria, scegli quante foto vuoi.
+    Viste: Griglia, Mosaico, Una alla volta, Carosello. Didascalie e titolo facoltativi.
+    Si pilota come il calendario: frecce, clic sul monitor IN ONDA, scheda Galleria (clic su
+    una miniatura e va in onda), ESC torna alla panoramica. Il pulsante "Usa le 12 pagine del
+    Calendario 2027" riempie la galleria con i mesi. Le voci Calendario esistenti restano valide.
+16. Le voci si modificano con meno campi: orario, note e cue stanno in "Avanzate".
+17. SCALETTA PULITA: il programma parte senza scaletta predefinita. "Nuovo" (in basso nella
+    scaletta, secondo clic di conferma) svuota scaletta e note di regia; le impostazioni restano.
+    Le scalette gia' salvate (director.json) si aprono come prima.
+18. ANTEPRIMA: in alto c'e' il numero e il titolo della voce a seguire.
+19. AUDIO VOCE (tasto A, anche dalla finestra di uscita): con un video o una pagina web in onda,
+    il pulsante sotto MANDA IN ONDA toglie e rimette l'audio della voce (rosso = VOCE MUTA;
+    grigio = in onda non c'e' audio da togliere). Il video sfuma in 0,3 s, la pagina web si
+    zittisce di colpo. Serve per i passaggi senza audio: togli l'audio, poi MANDA IN ONDA.
+    La scaletta non cambia. Per far partire una voce gia' muta: scheda Voce, "Audio del video" /
+    "Audio della pagina" spento (nella scaletta compare il chip MUTA).
+    La musica di sottofondo resta separata (tasto M).
+20. PASSAGGIO SILENZIOSO (scheda Uscita, sotto Transizione): acceso, a ogni passaggio la voce
+    che esce perde l'audio subito (0,3 s) invece di sfumarlo con la transizione; il riquadro
+    ENTRA CON sotto l'anteprima lo segnala con "SILENZIOSO".
+21. PROGETTO (in fondo alla scaletta): APRI, SALVA, SALVA CON NOME, NUOVO.
+    Il file .qpd contiene tutto lo spettacolo: scaletta, impostazioni, note di regia e cue.
+    Va salvato nella cartella della presentazione (insieme a video e immagini): aprendo un .qpd
+    di un'altra cartella, quella diventa la cartella della presentazione.
+    La riga sopra i pulsanti dice il nome del progetto e se e' SALVATO (con data e ora) o se ci
+    sono MODIFICHE NON SALVATE. Apri e Nuovo con modifiche non salvate chiedono il secondo clic.
+    Tasti: Ctrl+S salva, Ctrl+Maiusc+S salva con nome, Ctrl+O apre.
+    Apri accetta anche le vecchie scalette esportate (.json): si caricano nella cartella aperta.
+    director.json resta la copia di lavoro salvata da sola a ogni modifica.
+22. NOTE DI REGIA (scheda Note): note dello spettacolo con data e ora; se c'e' qualcosa in onda
+    la nota ricorda quale voce. Si correggono scrivendoci sopra, Elimina con secondo clic.
+24. FILE HTML LOCALE come Pagina web: nella voce Web premi "Scegli un file HTML..." oppure scrivi
+    il percorso (C:\cartella\pagina.html, \\server\cartella\pagina.html, anche col "Copia come
+    percorso" di Esplora risorse). Un file nella cartella della presentazione basta il nome
+    (pagina.html o sottocartella/pagina.html).
+23. CUE PER I REPARTI (scheda Voce > Avanzate): LUCI, AUDIO, VIDEO, PALCO, SPEAKER, ALTRO, quante
+    ne servono per voce. Si vedono sotto i monitor in NOTE DI REGIA (in onda / a seguire).
+
+NOVITA' DELLA 0.7
+-----------------
+25. INGRESSO (nuova voce, pulsante INGRESSO in "Aggiungi una voce"): webcam o scheda di acquisizione
+    HDMI collegata al computer della regia. Scheda Voce: scegli il dispositivo dall'elenco.
+    Va in onda dal vivo con le stesse transizioni finche' non mandi la voce dopo.
+    "Audio dell'ingresso" e' spento in partenza (in sala col microfono vicino alle casse fischia).
+    Sul monitor IN ONDA la regia vede una miniatura (2 al secondo); l'anteprima non accende
+    il dispositivo.
+
+26. REGISTRAZIONE (pulsante REC in alto): registra cio' che si vede sull'uscita + l'audio che
+    esce dal computer, in un MP4 nella cartella "Registrazioni" della presentazione.
+    Serve ffmpeg.exe nella stessa cartella di QPortalDirector.exe (e' gia' qui).
+    Per fermare: due clic su REC. Alla fine video e audio vengono uniti (qualche secondo).
+    - Dalla 0.7.2 si registra la FINESTRA dell'uscita: deve essere aperta (non ridotta a icona)
+      ma puo' essere coperta da altre finestre. Se su quel Windows la cattura della finestra
+      non e' disponibile il programma passa da solo alla cattura dello schermo e lo scrive in
+      alto: in quel caso l'uscita non deve essere coperta.
+    - L'audio e' quello del computer (tutto cio' che esce dalle casse), non i microfoni di sala.
+    - Se la registrazione si interrompe restano i file .video.mkv e .audio.wav, apribili con VLC.
+
+27. MONITOR DI RETE - Q-PORTAL RECEIVER (scheda Uscita > Monitor di rete)       [nuovo nella 0.7.1]
+    Il receiver e' un monitor via rete: mostra esattamente cio' che c'e' sulla finestra di uscita
+    della regia (video, immagini, pagine web con i tuoi login, ingressi dal vivo, audio),
+    trasmesso compresso in H.264. Sul suo computer non servono file, dispositivi ne' ffmpeg.
+    a) Sul computer collegato allo schermo lontano copia QPortalReceiver.exe e avvialo.
+       Va a schermo intero e mostra nome, indirizzo IP, porta e un CODICE di 4 cifre.
+       Al primo avvio chiede di aprire il firewall di Windows (serve un amministratore).
+    b) Sulla regia premi CERCA: i receiver della stessa rete compaiono da soli.
+       Se e' in un'altra rete (altra classe) scrivi il suo IP e premi AGGIUNGI.
+    c) Scrivi il CODICE e premi COLLEGA. Da quel momento il receiver mostra l'uscita.
+       I receiver gia' usati si ricollegano da soli; se la rete cade riprendono da soli.
+    - L'uscita della regia deve essere APERTA (anche in finestra, anche coperta da altre
+      finestre, ma non ridotta a icona): e' quella che viene trasmessa.
+    - Quanti receiver vuoi. La trasmissione parte col primo receiver e si ferma con l'ultimo.
+    - Qualita': Leggera 3 Mbit/s, Normale 6, Alta 12 (per ogni receiver). Massimo Full HD, 30 fps.
+    - [0.7.2] La compressione la fa la scheda video (NVIDIA, Intel o AMD) se ce n'e' una adatta,
+      altrimenti il processore: la scelta e' automatica e si legge accanto a IN TRASMISSIONE.
+    - [0.7.2] Ritardo ridotto: qualche decimo di secondo rispetto alla regia.
+    - [0.7.2] Audio per receiver: pulsante CON AUDIO / SENZA AUDIO nella riga del receiver
+      (utile per gli schermi nella stessa sala della regia). La scelta resta salvata.
+    - Porte del receiver: 443 (se occupata 8443, poi 47700), TCP e UDP.
+    - Serve ffmpeg.exe accanto a QPortalDirector.exe (solo sulla regia).
+    - Per chiudere il receiver: Alt+F4.
+
+NOVITA' DELLA 0.7.3
+-------------------
+28. FORMA DELLO SCHERMO: all'apertura dell'uscita la regia legge la misura vera dello schermo
+    (anche verticale 1080x1920, 32:9, ecc.). I monitor IN ONDA e ANTEPRIMA prendono quella forma
+    e tutto va in onda su tutta l'area, non piu' in un riquadro 16:9 fisso.
+    [0.7.4] Calendario, galleria e cartelli si impaginano sulla forma dello schermo (vedi 32).
+29. AREA VISIBILE / TARATURA (scheda Uscita > Schermo e area visibile): per gli schermi che
+    mostrano solo una parte dell'immagine.
+    - MONOSCOPIO IN ONDA: reticolo, cerchi, barre colore, grigi, cornici al 5% e 10%, triangoli
+      rossi negli angoli e righelli numerati (in punti) dai quattro bordi. Copre tutto; si toglie
+      con lo stesso pulsante oppure da solo appena mandi in onda una voce.
+    - Leggi sui righelli l'ultimo numero visibile a ogni bordo e scrivilo in Sinistra / Destra /
+      Alto / Basso; oppure trascina le quattro guide fucsia nel riquadro: sul maxischermo la
+      cornice fucsia si muove dal vivo. - e + spostano di 1 punto (MAIUSC = 10).
+    - Guide magnetiche: bordo dello schermo, simmetria col lato opposto, riquadri centrati
+      16:9, 4:3, 1:1, 9:16, 21:9. ALT mentre trascini sospende il magnete.
+    - Da li' in poi TUTTO (voci, pagine web, nero, transizioni) va in onda dentro l'area
+      visibile; fuori resta nero. I monitor della regia prendono la forma dell'area visibile.
+    - La taratura resta salvata su questo computer, una per ogni risoluzione di schermo.
+30. INQUADRATURA (scheda Voce, per video, immagini e ingressi): sempre in proporzione, mai
+    schiacciata o allargata.
+    - ADATTA: si vede tutta.  RIEMPI: copre lo schermo e taglia cio' che avanza.
+    - LIBERA: nel riquadro (= schermo di uscita) trascini per spostare, angoli o rotella per la
+      misura. Bordi e centro si agganciano a quelli dello schermo; la misura si aggancia a
+      "tutta visibile" e "schermo coperto". Centra / Misura 100% per tornare indietro.
+    - Se la voce e' in onda la modifica si vede subito anche sul maxischermo.
+31. RIEMPIMENTO DEI VUOTI (scheda Uscita, oppure voce per voce nella scheda Voce): cosa si vede
+    attorno a un video o a un'immagine che non ha le proporzioni dello schermo.
+    - NERO (predefinito, come prima)
+    - SFOCATO: la stessa immagine ingrandita e sfocata; per i video e gli ingressi e' dal vivo
+    - ALONI: aloni morbidi con i colori dell'immagine; nei video seguono i colori piano
+    - IMMAGINE FISSA: un'immagine della cartella (logo, fondale)
+    [0.7.4] Vale anche per le sequenze di immagini (scheda Voce della sequenza, o impostazione generale).
+
+NOVITA' DELLA 0.7.4
+-------------------
+32. IMPAGINAZIONE SULLA FORMA DELLO SCHERMO: calendario, galleria e cartelli non sono piu' un
+    riquadro 16:9 messo al centro, si impaginano sull'area visibile.
+    - Schermo verticale: griglia dei mesi a 3 colonne, pagina del mese a tutta larghezza con le
+      frecce nella fascia sotto; galleria (griglia, mosaico, una alla volta, carosello) calcolata
+      sulla misura vera; cartello con margini stretti.
+    - Schermo largo (32:9): la galleria usa tutta la larghezza; il calendario resta al centro.
+    - Su un 16:9 non cambia nulla.
+33. RIEMPIMENTO DEI VUOTI NELLE SEQUENZE: nero, sfocato, aloni o immagine fissa attorno alle
+    immagini che non hanno le proporzioni dello schermo.
+34. TARATURA NEL PROGETTO: i margini dell'area visibile si salvano anche nel progetto (.qpd e
+    director.json), una taratura per risoluzione. Su un altro computer, alla prima apertura
+    dell'uscita su uno schermo con quella risoluzione, si usa quella del progetto; aprendo un
+    progetto che ha una taratura per lo schermo in uso, viene applicata.
+35. TARATURA DA TASTIERA (col monoscopio in onda, guardando il maxischermo):
+    CTRL + freccia sceglie la guida di quel lato; le frecce la spostano di 1 punto nel verso
+    della freccia (MAIUSC = 10). Tolto il monoscopio le frecce tornano ai comandi soliti.
+36. REC E RECEIVER SOLO SULL'AREA VISIBILE: con una taratura attiva, registrazione e monitor
+    di rete riprendono soltanto l'area visibile, senza i margini neri. La misura si legge
+    all'avvio: se cambi la taratura mentre registri o trasmetti, ferma e riavvia.
+
+NOVITA' DELLA 0.7.5
+-------------------
+37. DIAGNOSTICA (scheda Uscita, in fondo): dice se questo computer regge la regia.
+    - Dal vivo: processore e carico, memoria libera, schede video e driver, schermi, grafica
+      usata davvero dal motore (in rosso se gira sul processore invece che sulla scheda video),
+      fotogrammi al secondo dell'uscita e scatti, fotogrammi persi dal video in onda, quali
+      formati video Full HD decodifica la scheda video, ffmpeg e tipo di compressione.
+    - PROVA DI 30 SECONDI: apri l'uscita, metti in onda il video piu' pesante della scaletta
+      (con registrazione o monitor di rete accesi, se li userai) e premi il pulsante. Alla fine
+      scrive in chiaro i problemi trovati: grafica senza accelerazione, uscita non fluida,
+      video che perde fotogrammi, processore al limite, memoria quasi finita.
+    - SALVA RAPPORTO: file Diagnostica_data_ora.txt nella cartella della presentazione.
+    - Le letture si fanno solo con la sezione a vista o durante la prova.
+
+NOVITA' DELLA 0.8.0
+-------------------
+38. INSTALLAZIONE: QPortalDirector_Setup_0.8.1_Beta.exe installa Director e Receiver nel profilo
+    dell'utente (non servono diritti di amministratore), con collegamenti nel menu Start e sul
+    desktop e la voce in "App installate". Disinstallazione dal menu Start o da Windows.
+    Installazione silenziosa:  QPortalDirector_Setup_0.8.1_Beta.exe /S [/D=cartella] [/NODESKTOP] [/NOFFMPEG]
+    La versione portatile (lo zip con gli exe) continua a funzionare come prima.
+39. BARRA DEI MENU (File, Voce, In onda, Uscita, Vista, Aiuto): tutti i comandi, ognuno col suo
+    tasto. F10 la nasconde o la mostra.
+40. TASTI: CANC elimina la voce scelta, con richiesta di conferma (INVIO conferma, ESC annulla).
+    Nuovi: CTRL+N nuovo progetto, CTRL+D duplica, ALT+frecce su/giu' sposta la voce, F9 apre o
+    chiude l'uscita, CTRL+R registrazione, CTRL+1...6 le schede, F1 l'elenco dei tasti.
+    Mentre scrivi in un campo i tasti semplici non scattano.
+41. IMPOSTAZIONI (File > Impostazioni, CTRL + ,): ogni tasto si puo' cambiare, togliere o
+    ripristinare; conferma di eliminazione, controllo aggiornamenti all'avvio, magneti e barra
+    dei menu si accendono e spengono da li'. Restano salvate su questo computer.
+42. SCHEDA GALLERIA sempre presente: senza una galleria nella scaletta la fa inserire da li'
+    (scegli le foto); con una galleria mostra le miniature e, in coda, il riquadro AGGIUNGI FOTO.
+    Se nella scaletta ci sono sia una galleria sia il calendario, la scheda mostra la galleria.
+43. STACCO E SCHERMO BASE senza immagine: l'azione va comunque in onda subito (nero), poi il
+    programma propone di scegliere l'immagine e apre la scheda Uscita sull'elenco.
+    Nessun contenuto predefinito: l'elenco dei file e' solo quello della cartella aperta.
+44. AREA VISIBILE rifatta: i lati e gli angoli della cornice si trascinano dall'interno (prima
+    quelli sul bordo dello schermo non si riuscivano a prendere); trascinando dentro la cornice
+    si sposta tutta l'area senza cambiarne la misura; riquadro piu' grande.
+    Il monitor ANTEPRIMA ha un ingombro fisso: cambiando forma dello schermo il resto della
+    regia non si sposta piu'.
+45. AGGIORNAMENTI (scheda Uscita, in fondo): controllo all'avvio e a richiesta sulle versioni
+    pubblicate. Non si aggiorna mai da solo ne' mentre sei in onda. Funziona solo da quando le
+    versioni saranno pubblicate su GitHub; senza Internet non succede nulla.
+
+NOVITA' DELLA 0.8.1
+-------------------
+46. NUOVO PROGETTO davvero vuoto: oltre a scaletta e note toglie immagine di base, immagine di
+    stacco, immagine di riempimento e brano di sottofondo. Restano solo le regolazioni
+    (transizione, volumi, modo).
+47. INSTALLAZIONE "PARTI DA ZERO": se sul computer ci sono dati di una versione usata prima
+    (ultima presentazione aperta, preferenze, tarature), alla prima installazione la spunta e'
+    gia' messa e li cancella. Negli aggiornamenti non si tocca nulla. Da riga di comando: /PULITO.
+    DOVE STANNO I DATI: quelli del computer in %LOCALAPPDATA%\QPortalDirector; quelli di una
+    presentazione (scaletta, base, stacco, sottofondo) nel file director.json dentro la sua
+    cartella. Riaprendo una cartella gia' usata si ritrova cio' che vi era stato salvato.
+
+48. MUSICA SPENTA senza brano scelto: il pulsante (o il tasto M) avvisa che manca il brano e,
+    confermando, apre subito l'elenco dei brani per sceglierlo.
+
+ffmpeg.exe e' un programma libero di terzi (licenza GPL, vedi FFMPEG_LICENZA.txt), usato solo
+per la registrazione: https://ffmpeg.org
+
+DOVE SCRIVE
+- director.json nella cartella della presentazione (copia di lavoro, salvata da sola)
+- i progetti .qpd dove li salvi con SALVA / SALVA CON NOME
+- %LOCALAPPDATA%\QPortalDirector (pagina della regia, impostazioni, dati del motore WebView2,
+  compresi cookie e password dei siti: "Cancella accessi salvati" nella scheda Web li toglie)
+
+NOTE
+- Versione beta, NON firmata digitalmente: Windows puo' mostrare l'avviso di sicurezza.
+- Sorgenti in QPortalDirector_sorgenti.zip (C# .NET Framework 4.8 + WebView2).
