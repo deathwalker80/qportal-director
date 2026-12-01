@@ -25,7 +25,12 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      # plain clone of the commit being released (the repository uses SHA-256 object names)
+      - name: Get the sources
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch "${{ github.ref_name }}" "https://github.com/${{ github.repository }}.git" .
+          git log -1 --format="%H %s"
 
       - uses: actions/setup-dotnet@v4
         with:
