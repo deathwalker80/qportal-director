@@ -1,12 +1,22 @@
 name: Release
 
-# Pushing a tag like v0.8.1-beta builds the program and the installers on Windows
-# and publishes them as a pre-release. The text comes from .github/release-notes/<tag>.md
+# Builds the program and the installers on Windows and publishes them as a pre-release.
+# Start it by hand (Actions > Release > Run workflow, tag = v0.8.1-beta) or by pushing a tag like v0.8.1-beta.
+# The text of the release comes from .github/release-notes/<tag>.md
 
 on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.8.1-beta"
+        required: true
+        type: string
   push:
     tags:
       - "v*"
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 permissions:
   contents: write
@@ -24,7 +34,7 @@ jobs:
       - name: Names from the tag
         shell: pwsh
         run: |
-          $tag = "${{ github.ref_name }}"
+          $tag = "$env:TAG"
           if ($tag -notmatch '^v(\d+\.\d+\.\d+)(-beta)?$') { throw "Unexpected tag: $tag" }
           $ver = $Matches[1] + $(if ($Matches[2]) { "_Beta" } else { "" })
           $title = "Q-Portal Director " + $Matches[1] + $(if ($Matches[2]) { " Beta" } else { "" })
@@ -77,8 +87,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $notes = ".github/release-notes/${{ github.ref_name }}.md"
-          if (-not (Test-Path $notes)) { Set-Content $notes "Release ${{ github.ref_name }}" }
+          $notes = ".github/release-notes/$env:TAG.md"
+          if (-not (Test-Path $notes)) { Set-Content $notes "Release $env:TAG" }
           Add-Content $notes "`nSHA-256`n"
           Get-ChildItem out | ForEach-Object { Add-Content $notes ("    " + (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() + "  " + $_.Name) }
-          gh release create "${{ github.ref_name }}" (Get-ChildItem out | ForEach-Object { $_.FullName }) --title "$env:TITLE" --notes-file $notes --prerelease
+          gh release create "$env:TAG" (Get-ChildItem out | ForEach-Object { $_.FullName }) --title "$env:TITLE" --notes-file $notes --prerelease --target "${{ github.sha }}"
