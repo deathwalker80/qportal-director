@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>QPortalDirector</AssemblyName>
+    <RootNamespace>QPortalDirector</RootNamespace>
+    <ApplicationIcon>QPortalDirector.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <Product>Q-Portal Director</Product>
+    <AssemblyTitle>Q-Portal Director</AssemblyTitle>
+    <Description>Q-Portal Director - regia per presentazioni su maxischermo</Description>
+    <Company>Polizia di Stato - Questura della Spezia</Company>
+    <Copyright>Copyright © DeathWalkeR</Copyright>
+    <Version>0.8.1</Version>
+    <AssemblyVersion>0.8.1.0</AssemblyVersion>
+    <FileVersion>0.8.1.0</FileVersion>
+    <InformationalVersion>0.8.1 Beta</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" GeneratePathProperty="true" />
+    <PackageReference Include="NAudio.Core" Version="2.2.1" GeneratePathProperty="true" />
+    <PackageReference Include="NAudio.Wasapi" Version="2.2.1" GeneratePathProperty="true" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+
+  <!-- tutto dentro l'exe: pagina della regia, librerie WebView2 e loader nativo -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\web\index.html" LogicalName="web.index.html" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.Core.dll" LogicalName="lib.Microsoft.Web.WebView2.Core.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\lib\net462\Microsoft.Web.WebView2.WinForms.dll" LogicalName="lib.Microsoft.Web.WebView2.WinForms.dll" />
+    <EmbeddedResource Include="$(PkgNAudio_Core)\lib\netstandard2.0\NAudio.Core.dll" LogicalName="lib.NAudio.Core.dll" />
+    <EmbeddedResource Include="$(PkgNAudio_Wasapi)\lib\netstandard2.0\NAudio.Wasapi.dll" LogicalName="lib.NAudio.Wasapi.dll" />
+    <EmbeddedResource Include="$(PkgMicrosoft_Web_WebView2)\runtimes\win-x64\native\WebView2Loader.dll" LogicalName="bin.WebView2Loader.dll" />
+  </ItemGroup>
+
+</Project>

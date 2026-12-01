@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Un solo sorgente, due programmi:
+       dotnet build -c Release -p:Carico=false  ->  Disinstalla.exe (senza carico, finisce dentro il carico)
+       dotnet build -c Release -p:Carico=true   ->  QPortalDirector_Setup.exe (con carico.zip incorporato) -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName Condition="'$(Carico)' == 'true'">QPortalDirector_Setup</AssemblyName>
+    <AssemblyName Condition="'$(Carico)' != 'true'">Disinstalla</AssemblyName>
+    <RootNamespace>QPortalSetup</RootNamespace>
+    <ApplicationIcon>QPortalDirector.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <Product>Q-Portal Director</Product>
+    <AssemblyTitle>Q-Portal Director - Installazione</AssemblyTitle>
+    <Description>Installazione di Q-Portal Director e Q-Portal Receiver</Description>
+    <Company>Polizia di Stato - Questura della Spezia</Company>
+    <Copyright>Copyright © DeathWalkeR</Copyright>
+    <Version>0.8.1</Version>
+    <AssemblyVersion>0.8.1.0</AssemblyVersion>
+    <FileVersion>0.8.1.0</FileVersion>
+    <InformationalVersion>0.8.1 Beta</InformationalVersion>
+    <OutputPath Condition="'$(Carico)' == 'true'">bin\setup\</OutputPath>
+    <OutputPath Condition="'$(Carico)' != 'true'">bin\disinstalla\</OutputPath>
+    <IntermediateOutputPath Condition="'$(Carico)' == 'true'">obj\setup\</IntermediateOutputPath>
+    <IntermediateOutputPath Condition="'$(Carico)' != 'true'">obj\disinstalla\</IntermediateOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(Carico)' == 'true'">
+    <EmbeddedResource Include="carico.zip" LogicalName="carico.zip" />
+  </ItemGroup>
+
+</Project>

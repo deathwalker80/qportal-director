@@ -1,0 +1,6 @@
+bin/
+obj/
+*.user
+.vs/
+setup/carico/
+setup/carico.zip
